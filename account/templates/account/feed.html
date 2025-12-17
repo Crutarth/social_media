@@ -1,0 +1,67 @@
+{% extends "account/base.html" %}
+
+{% block title %} Feed {% endblock title %}
+
+{% block content %}
+
+    {% if user.is_authenticated %}
+        <h2>{{user.username}}, Your Feed</h2>
+        <form action="{% url "profile" %}">
+            {% csrf_token %}
+            <button type="submit"> Profile </button>
+        </form>
+    {% endif %}
+
+
+    {% for post in posts %}
+        {{post.created_at}}
+       <p> {{post.user.username}} ::
+        {% if post.image.url %}
+            Image : {{post.image.url}} ---
+        {% endif %}
+        {% if post.caption %}
+            Caption : {{post.caption}}
+        {% endif %} </p>
+        
+        <form action="{% url "post:post_like" post.pk %}" method='post'>
+            {% csrf_token %}
+            <button type="submit">Like</button> : {{post.likes.count}}
+        </form>
+        <br>
+
+        {% if post.comments.exists %}
+            {% for comment in post.comments.all %}
+                {{comment.user.username}} : {{comment.cmmt}} <br>
+                <a href="{% url "post:comment_update" comment.id %}">Update Comment</a> |
+                <a href="{% url "post:comment_delete" comment.id %}">Delete Commnet</a>
+            {% endfor %}
+        {% endif %}
+
+        {% comment %} <form action="{% url "post:comment_update" post.comment.pk %}" method="post">
+            {% csrf_token %}
+            {{form.as_p}}
+            <button type="submit">Update</button>
+        </form> {% endcomment %}
+
+        {% comment %} {% if commemt.user != request.user %}
+            <a href="{% url 'post:comment_update' comment.id %}">Edit cmt</a> 
+            <a href="{% url 'post:comment_delete' comment.id %}">Delete</a>
+        {% endif %} {% endcomment %}
+
+
+        <form action="{% url "post:comment_create" post.pk %}" method="post">
+            {% csrf_token %}
+            {{form.as_p}}
+            <button type="submit">comment</button>
+        </form>
+        <br><br>
+        {% if post.user == request.user %}
+            <a href="{% url 'post:post_update' post.id %}">Edit</a> |
+            <a href="{% url 'post:post_delete' post.id %}">Delete</a>
+        {% endif %}
+
+        <hr>
+
+    {% endfor %}
+
+{% endblock content %}

@@ -1,0 +1,13 @@
+{% extends "account/base.html" %}
+
+{% block title %}
+    Delete Post
+{% endblock title %}
+
+{% block content %}
+    <form action="" method="post">
+        {% csrf_token %}
+        <h2>Delete Post</h2>
+        <button type="submit">Delete</button>
+    </form>
+{% endblock content %}

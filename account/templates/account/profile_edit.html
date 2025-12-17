@@ -1,0 +1,25 @@
+{% extends "account/base.html" %}
+
+{% block title %} Profile edit {% endblock title %}
+
+{% block content %}
+    {% if user.is_authenticated %}
+        {{user.username}}
+        <form action="" method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            {% comment %} <input type="hidden" value='{{form.user}}'> {% endcomment %}
+            {% comment %} {{form.user}} {% endcomment %}
+            <p> Name : {{form.name}}</p>
+            <p> Bio : {{form.bio}}</p>
+            Image : {{form.profile_picture}} 
+            <button type="submit"> submit </button>
+        </form>
+        <hr>
+
+        {% for message in messages %}
+        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+        {% endfor %}
+    {% else %}
+        <h2>Profile</h2>
+    {% endif %}
+{% endblock content %}

@@ -1,0 +1,13 @@
+{% extends "account/base.html" %}
+
+{% block title %}Home{% endblock title %}
+
+{% block content %}
+    <h2>Home</h2>
+    <button type="submit">
+        <a href="{% url "registration" %}">Registration</a>
+    </button> <br> <br>
+    <button type="submit">
+        <a href="{% url "login" %}">Login</a>
+    </button>
+{% endblock content %}

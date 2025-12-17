@@ -1,0 +1,18 @@
+{% extends "account/base.html" %}
+
+{% block title %}Registration{% endblock title %}
+
+{% block content %}
+    <div>
+        <form action="" method="post">
+            {% csrf_token %}
+            <p>email : {{form.email}}</p>
+            <p>username : {{form.username}}</p>
+            <p>dob : {{form.dob}}</p>
+            <p>password : {{form.password}}</p>
+            <p>confirm password : {{form.confirm_password}}</p>
+            <button type="submit">Sign up</button>
+        </form>
+    </div>
+{% endblock content %}
+

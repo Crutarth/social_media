@@ -1,0 +1,36 @@
+{
+    // --- Django HTML setup ---
+    "files.associations": {
+        "**/templates/**/*.html": "django-html",
+        "*.html": "html"
+    },
+    "emmet.includeLanguages": {
+        "django-html": "html",
+        "css": "css"
+    },
+
+    // --- Editor suggestions ---
+    "editor.quickSuggestions": {
+        "strings": true
+    },
+    "editor.suggest.showWords": true,
+
+    // --- CSS & JS IntelliSense ---
+    "css.validate": true,
+    "scss.validate": false,
+    "less.validate": false,
+    "javascript.validate.enable": true,
+    "html.suggest.html5": true,
+    "html.format.enable": true,
+
+    // --- Optional: Prettier for formatting ---
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+
+    // --- Performance tweaks ---
+    "search.exclude": {
+        "**/node_modules": true,
+        "**/venv": true,
+        "**/__pycache__": true
+    }
+}

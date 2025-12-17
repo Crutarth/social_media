@@ -1,0 +1,32 @@
+{% extends "account/base.html" %}
+
+{% block title %} Feed {% endblock title %}
+
+{% block content %}
+
+    {% if user.is_authenticated %}
+        <h2>{{user.username}}'s Profile</h2>
+        <form action="{% url "profile_edit" %}" method="post">
+            {% csrf_token %}
+            <ul>
+                <li><p>Name : {{user.profile.name}}</p></li>
+                <li><p>bio : {{user.profile.bio}}</p></li>
+                {% if not user.profile.profile_picture %}
+                    <li>Image : </li>
+                {% else %}
+                    <li>Image : <img src="{{user.profile.profile_picture.url}}" width='350' alt="not added"></li>
+                {% endif %}
+            </ul>
+            <button type="submit"> edit </button>
+        </form>
+        <br><a href="{% url "post:post_create" %}">Create Post</a>
+        <hr>
+        <form action="{% url "logout" %}" method='post'>
+            {% csrf_token %}
+            <button type="submit"> logout </button>
+        </form>
+    {% else %}
+        <h2>profile</h2>
+    {% endif %}
+
+{% endblock content %}

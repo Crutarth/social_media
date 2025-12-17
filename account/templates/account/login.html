@@ -1,0 +1,16 @@
+{% extends "account/base.html" %}
+
+{% block title %}Login{% endblock title %}
+
+{% block content %}
+    <form action="" method="post">
+        {% csrf_token %}
+        <p> email : <input type="email" name="email" id=""></p>
+        <p> password : <input type="password" name="password" id=""></p>
+        <button type="submit">Login</button>
+    </form>
+    <hr>
+    {% for message in messages %}
+        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+    {% endfor %}
+{% endblock content %}

@@ -1,0 +1,14 @@
+{% extends "account/base.html" %}
+
+{% block title %}
+    Comment Delete
+{% endblock title %}
+
+{% block content %}
+    <form action="" method="post">
+        {% csrf_token %}
+        {{form.as_p}}
+        <button type="submit">Yes</button>
+    </form>
+    <a href="{% url "feed" %}">Back</a>
+{% endblock content %}
