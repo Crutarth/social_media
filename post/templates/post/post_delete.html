@@ -1,13 +1,54 @@
 {% extends "account/base.html" %}
 
-{% block title %}
-    Delete Post
-{% endblock title %}
+{% block title %}Delete Post · Ologon{% endblock title %}
 
 {% block content %}
-    <form action="" method="post">
+
+<div class="max-w-3xl mx-auto px-4 py-16">
+
+<div class="bg-darkCard border border-red-500/30 rounded-2xl shadow-xl p-8">
+
+    <!-- Header -->
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-red-400">Delete Post</h2>
+        <p class="text-sm text-gray-400">This action cannot be undone</p>
+    </div>
+
+    <!-- Post Preview -->
+    <div class="bg-darkMatte border border-gray-800 rounded-xl p-4 mb-6">
+        {% if post.caption %}
+            <p class="text-gray-300 mb-3">{{ post.caption }}</p>
+        {% endif %}
+
+        {% if post.image %}
+            <img src="{{ post.image.url }}" alt="post image"
+                 class="w-full rounded-xl border border-gray-800">
+        {% endif %}
+    </div>
+
+    <!-- Confirmation -->
+    <p class="text-gray-300 mb-6">
+        Are you sure you want to <span class="text-red-400 font-semibold">delete</span> this post?
+    </p>
+
+    <!-- Actions -->
+    <form method="post" class="flex items-center justify-between">
         {% csrf_token %}
-        <h2>Delete Post</h2>
-        <button type="submit">Delete</button>
+
+        <a href="{% url 'feed' %}"
+           class="text-sm text-gray-400 hover:text-orangeAccent transition">
+            ← Cancel
+        </a>
+
+        <button type="submit"
+                class="px-6 py-2 rounded-xl font-semibold
+                       bg-red-500 text-black hover:bg-red-600 transition shadow-lg">
+            Yes, Delete
+        </button>
     </form>
+
+</div>
+
+
+</div>
 {% endblock content %}

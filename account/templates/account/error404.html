@@ -1,0 +1,39 @@
+{% extends "account/base.html" %}
+
+{% block title %}Error · Ologon{% endblock title %}
+
+{% block content %}
+
+<div class="min-h-[70vh] flex items-center justify-center px-4">
+    <div class="max-w-xl w-full text-center bg-darkCard border border-gray-800 rounded-2xl shadow-2xl p-10">
+
+
+    <!-- Icon / Heading -->
+    <h1 class="text-5xl font-bold text-red-400 mb-4">Oops!</h1>
+    <h2 class="text-xl font-semibold text-gray-200 mb-2">
+        Something went wrong
+    </h2>
+    <p class="text-gray-400 text-sm mb-8">
+        An unexpected error occurred. Please try again or return to safety.
+    </p>
+
+    <!-- Actions -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="{% url 'home' %}"
+           class="px-6 py-2 rounded-xl font-semibold text-black
+                  bg-orangeAccent hover:bg-orangeHover transition shadow-lg">
+            Go Home
+        </a>
+        <a href="{% url 'feed' %}"
+           class="px-6 py-2 rounded-xl font-semibold
+                  bg-darkMatte border border-gray-700 text-gray-200
+                  hover:bg-orangeAccent hover:text-black transition">
+            Back to Feed
+        </a>
+    </div>
+
+</div>
+
+
+</div>
+{% endblock content %}

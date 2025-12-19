@@ -1,32 +1,92 @@
 {% extends "account/base.html" %}
 
-{% block title %} Feed {% endblock title %}
+{% block title %}Profile · Ologon{% endblock title %}
 
 {% block content %}
 
-    {% if user.is_authenticated %}
-        <h2>{{user.username}}'s Profile</h2>
-        <form action="{% url "profile_edit" %}" method="post">
-            {% csrf_token %}
-            <ul>
-                <li><p>Name : {{user.profile.name}}</p></li>
-                <li><p>bio : {{user.profile.bio}}</p></li>
-                {% if not user.profile.profile_picture %}
-                    <li>Image : </li>
-                {% else %}
-                    <li>Image : <img src="{{user.profile.profile_picture.url}}" width='350' alt="not added"></li>
-                {% endif %}
-            </ul>
-            <button type="submit"> edit </button>
-        </form>
-        <br><a href="{% url "post:post_create" %}">Create Post</a>
-        <hr>
-        <form action="{% url "logout" %}" method='post'>
-            {% csrf_token %}
-            <button type="submit"> logout </button>
-        </form>
-    {% else %}
-        <h2>profile</h2>
-    {% endif %}
+<div class="max-w-4xl mx-auto px-4 py-8">
 
+{% if user.is_authenticated %}
+    <!-- Profile Card -->
+    <div class="bg-darkCard border border-gray-800 rounded-2xl shadow-xl p-8">
+
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-8">
+            <div>
+                <h2 class="text-2xl font-bold text-orangeAccent">
+                    {{ user.username }}
+                </h2>
+                <p class="text-gray-400 text-sm">Your Ologon profile</p>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex gap-3">
+                <a href="{% url 'post:post_create' %}"
+                   class="px-4 py-2 rounded-lg bg-orangeAccent text-black font-medium hover:bg-orangeHover transition">
+                    Create Post
+                </a>
+                <a href="{% url 'profile_edit' %}"
+                   class="px-4 py-2 rounded-lg bg-darkMatte border border-gray-700
+                          text-gray-200 hover:bg-orangeAccent hover:text-black transition">
+                    Edit Profile
+                </a>
+            </div>
+        </div>
+
+        <!-- Profile Info -->
+        <div class="grid md:grid-cols-2 gap-8">
+
+            <!-- Text Info -->
+            <div class="space-y-4 text-gray-300">
+                <div>
+                    <p class="text-xs text-gray-500">Name</p>
+                    <p class="font-medium">{{ user.profile.name|default:"—" }}</p>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500">Bio</p>
+                    <p class="text-sm">{{ user.profile.bio|default:"No bio added yet." }}</p>
+                </div>
+            </div>
+
+            <!-- Profile Image -->
+            <div class="flex items-center justify-center">
+                {% if user.profile.profile_picture %}
+                    <img src="{{ user.profile.profile_picture.url }}"
+                         alt="Profile picture"
+                         class="w-48 h-48 rounded-2xl object-cover border border-gray-700">
+                {% else %}
+                    <div class="w-48 h-48 rounded-2xl flex items-center justify-center
+                                bg-darkMatte border border-gray-700 text-gray-500">
+                        No Image
+                    </div>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <!-- Divider -->
+        <div class="border-t border-gray-800 my-8"></div>
+
+        <!-- Logout -->
+        <form action="{% url 'logout' %}" method="post" class="text-right">
+            {% csrf_token %}
+
+            <div class="flex items-center justify-between pt-4">
+                <a href="{% url 'feed' %}" class="text-sm text-gray-400 hover:text-orangeAccent transition">
+                    ← Back to Feed
+                </a>
+
+                <button type="submit"
+                        class="px-4 py-2 rounded-lg text-sm
+                           bg-red-500/10 text-red-400 border border-red-500/30
+                           hover:bg-red-500 hover:text-black transition">
+                    Logout
+                </button>
+            </div>
+    </div>
+{% else %}
+    <p class="text-center text-gray-400">Please login to view your profile.</p>
+{% endif %}
+
+</div>
 {% endblock content %}

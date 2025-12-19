@@ -1,14 +1,73 @@
 {% extends "account/base.html" %}
 
-{% block title %}
-    Create Post
-{% endblock title %}
+{% block title %}Create Post · Ologon{% endblock title %}
 
 {% block content %}
-    <form action="" method="post" enctype='multipart/form-data'>
+
+<div class="max-w-3xl mx-auto px-4 py-8">
+
+<div class="bg-darkCard border border-gray-800 rounded-2xl shadow-xl p-8">
+
+    <!-- Header -->
+    <div class="mb-8">
+        <h2 class="text-2xl font-bold text-orangeAccent">Create Post</h2>
+        <p class="text-sm text-gray-400">Share something with the Ologon community</p>
+    </div>
+
+    <!-- Form -->
+    <form method="post" enctype="multipart/form-data" class="space-y-6" novalidate>
         {% csrf_token %}
-        {{form.as_p}}
-        <button type="submit">Post</button>
+
+        {% if form.non_field_errors %}
+            <div class="bg-red-500/10 border border-red-500/30 text-red-400 text-sm p-3 rounded-lg">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Caption -->
+        {% if form.caption %}
+        <div>
+            <label class="block text-sm text-gray-300 mb-1">Caption</label>
+            {{ form.caption }}
+            {% if form.caption.errors %}
+                {% for error in form.caption.errors %}
+                    <p class="text-red-400 text-xs mt-1">{{ error }}</p>
+                {% endfor %}
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- Image -->
+        {% if form.image %}
+        <div>
+            <label class="block text-sm text-gray-300 mb-1">Image</label>
+            {{ form.image }}
+            {% if form.image.errors %}
+                {% for error in form.image.errors %}
+                    <p class="text-red-400 text-xs mt-1">{{ error }}</p>
+                {% endfor %}
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- Actions -->
+        <div class="flex items-center justify-between pt-4">
+            <a href="{% url 'feed' %}" class="text-sm text-gray-400 hover:text-orangeAccent transition">
+                ← Back to Feed
+            </a>
+
+            <button type="submit"
+                    class="px-6 py-2 rounded-xl font-semibold text-black
+                           bg-orangeAccent hover:bg-orangeHover transition shadow-lg">
+                Post
+            </button>
+        </div>
     </form>
-    <a href="{% url 'feed' %}">Feed</a>
+
+</div>
+
+
+</div>
 {% endblock content %}
