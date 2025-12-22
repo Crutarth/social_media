@@ -42,24 +42,30 @@ class RegistrationForm(forms.Form):
             raise forms.ValidationError("A user with this username already exists.") 
         return username
 
-class ProfileForm(forms.ModelForm):
-    name = forms.CharField(widget=forms.TextInput(attrs={'class':COMMON_INPUT_CLASSES}))
-    bio = forms.CharField(widget=forms.TextInput(attrs={'class':COMMON_INPUT_CLASSES}), required=False)
-    profile_picture = forms.ImageField(label='Choose Image', help_text="Profile Picture", required=False)
+# class ProfileForm(forms.ModelForm):
+#     name = forms.CharField(widget=forms.TextInput(attrs={'class':COMMON_INPUT_CLASSES}))
+#     bio = forms.CharField(widget=forms.TextInput(attrs={'class':COMMON_INPUT_CLASSES}), required=False)
+#     profile_picture = forms.ImageField(label='Choose Image', help_text="Profile Picture", required=False)
 
-    class Meta:
-        model = Profile
-        fields = ['name', 'bio', 'profile_picture']
-
-    def clean(self):
-        cleaned_data = super().clean()
-        name = cleaned_data.get('name')
-        bio = cleaned_data.get('bio')
-        profile_picture = cleaned_data.get('profile_picture')
-        return cleaned_data
-    
+#     class Meta:
+#         model = Profile
+#         fields = ['name', 'bio', 'profile_picture']
 
 class ProfileUpdateForm(forms.ModelForm):
+    name = forms.CharField(widget=forms.TextInput(attrs={'class':COMMON_INPUT_CLASSES}))
+    bio = forms.CharField(widget=forms.TextInput(attrs={'class':COMMON_INPUT_CLASSES}), required=False)
+    profile_picture = forms.ImageField(required=False)
     class Meta:
         model = Profile
         fields = ['name', 'bio', 'profile_picture']
+
+        widgets = {
+            "profile_picture": forms.ClearableFileInput(
+                attrs={"class": "w-full text-gray-300"},
+                
+            ),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["profile_picture"].widget.profile_picture_label = ""

@@ -3,4 +3,10 @@ __pycache__/
 *.pyo
 *.pyd
 
+media/
+
+.vscode/
+
+myenv/
+
 db.sqlite3

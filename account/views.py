@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.views import View
 from django.views.generic import View, UpdateView, ListView, CreateView
 from django.urls import reverse_lazy
-from account.forms import RegistrationForm, ProfileForm, ProfileUpdateForm
+from account.forms import RegistrationForm, ProfileUpdateForm
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LogoutView
@@ -11,7 +11,7 @@ from django.utils.decorators import method_decorator
 from django.views.decorators.cache import cache_control
 from django.contrib import messages
 from account.models import User, Profile
-from post.models import Post
+from post.models import Post, Like
 
 # Create your views here.
 class Home(View):
@@ -57,7 +57,6 @@ class RegistrationView(View):
     form_class = RegistrationForm
     initial = {"key": "value"}
     template_name = 'account/registration.html'
-    # success_url = reverse_lazy('registration')
 
     def get(self, request, *args, **kwargs):
         form = self.form_class(initial=self.initial)
@@ -78,31 +77,14 @@ class RegistrationView(View):
 
         return render(request, self.template_name, {"form": form})
     
-
-class ProfileAdd(LoginRequiredMixin, View):
+class ProfileUpdateView(LoginRequiredMixin, UpdateView):
+    model = Profile
+    form_class = ProfileUpdateForm
     template_name = 'account/profile_edit.html'
-    initial = {"key": "value"}
-    form_class = ProfileForm
-
-    def get(self, request, *args, **kwargs):
-        form = self.form_class(initial=self.initial)
-        return render(request, self.template_name, {"form": form})
-    
-    def user_profile(self, request, email):
-        user = get_object_or_404(User, email=email)
-        return render(request, self.template_name, {'user':user})
-    
-    def post(self, request, *args, **kwargs):
-        form = self.form_class(request.POST, request.FILES)
-        if form.is_valid():
-            user = request.user
-            name = form.cleaned_data['name']
-            bio = form.cleaned_data['bio']
-            profile_picture = form.cleaned_data['profile_picture']
-            detail = Profile(user, name, bio, profile_picture)
-            detail.save()
-            return redirect ('profile')
-        return render(request, self.template_name, {"form": form})
+    success_url = reverse_lazy('profile')
+    def get_object(self, queryset=None):
+        profile, created = Profile.objects.get_or_create(user=self.request.user)
+        return profile
     
 class FeedListView(LoginRequiredMixin, ListView):
     model = Post
@@ -110,14 +92,15 @@ class FeedListView(LoginRequiredMixin, ListView):
     template_name = "account/feed.html"
     context_object_name = 'posts'
 
+@method_decorator(cache_control(no_cache=True, must_revalidate=True, no_store=True), name='dispatch')
 class ProfileView(LoginRequiredMixin, View):
     template_name = 'account/profile.html'
-    @method_decorator(cache_control(no_cache=True, must_revalidate=True, no_store=True))
     def get(self, request):
+        posts = Post.objects.filter(user_id=self.request.user).order_by('-created_at')
+        liked_posts = Like.objects.filter(user_id=self.request.user)
         if request.user.id == None: 
             return redirect('login')
-        return render(request, self.template_name)
-
+        return render(request, self.template_name, {'posts':posts, 'liked_posts':liked_posts})    
 
 
 def error_404_view(request, exception):

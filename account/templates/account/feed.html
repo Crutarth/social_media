@@ -59,6 +59,10 @@
                             ❤️ Like ({{ post.likes.count }})
                         </button>
                     </form>
+                    <p
+                        class="text-sm text-gray-300">
+                        💬 Comments ({{ post.comments.count }})
+                    </p>
 
                     {% if post.user == request.user %}
                         <div class="text-sm text-gray-400">
@@ -97,6 +101,15 @@
                         Comment
                     </button>
                 </form>
+
+                <br>
+                {% if post.user == request.user %}
+                        <div class="text-sm text-gray-400">
+                            <a href="{% url 'post:post_update' post.id %}" class="hover:text-orangeAccent">Edit</a>
+                            <span class="mx-1">|</span>
+                            <a href="{% url 'post:post_delete' post.id %}" class="hover:text-red-400">Delete</a>
+                        </div>
+                {% endif %}
 
             </div>
         {% endfor %}
