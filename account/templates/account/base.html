@@ -1,11 +1,66 @@
+{% load static %}
+
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{% endblock title %}</title>
+    <title>{% block title %}Ologon{% endblock title %}</title>
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Tailwind Custom Config -->
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    darkMatte: "#0d0d0d",     // true matte black
+                    darkCard: "#1a1a1a",      // card background
+                    orangeAccent: "#ff7b00",  // main orange
+                    orangeHover: "#ff9500",   // hover orange
+                },
+            },
+        },
+    };
+</script>
+
+{% block extra_css %}{% endblock extra_css %}
+
 </head>
-<body>
+<body class="bg-darkMatte text-gray-200 min-h-screen flex flex-col">
+
+<!-- Navbar (Reference Design) -->
+
+<header class="border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+    <!-- Brand -->
+    <a href="/" class="text-xl font-bold tracking-wide text-orangeAccent">
+        Ologon
+    </a>
+
+</div>
+
+</header>
+
+<!-- Main Content -->
+
+<main class="flex-1">
     {% block content %}{% endblock content %}
+</main>
+
+<!-- Footer -->
+
+<footer class="border-t border-gray-800 mt-12">
+    <div class="max-w-7xl mx-auto px-6 py-4 text-center text-sm text-gray-500">
+        © 2025 · Ologon
+    </div>
+</footer>
+
+{% block extra_js %}{% endblock extra_js %}
+
 </body>
 </html>

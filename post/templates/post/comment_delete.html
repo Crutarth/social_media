@@ -1,14 +1,42 @@
 {% extends "account/base.html" %}
 
-{% block title %}
-    Comment Delete
-{% endblock title %}
+{% block title %}Delete Comment · Ologon{% endblock title %}
 
 {% block content %}
-    <form action="" method="post">
+
+<div class="max-w-2xl mx-auto px-4 py-16">
+
+
+<div class="bg-darkCard border border-red-500/30 rounded-2xl shadow-xl p-8">
+
+    <!-- Header -->
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-red-400">Delete Comment</h2>
+        <p class="text-sm text-gray-400">This action cannot be undone</p>
+    </div>
+
+    <!-- Warning -->
+    <p class="text-gray-300 mb-6">
+        Are you sure you want to <span class="text-red-400 font-semibold">delete</span> this comment?
+    </p>
+
+    <!-- Actions -->
+    <form method="post" class="flex items-center justify-between">
         {% csrf_token %}
-        {{form.as_p}}
-        <button type="submit">Yes</button>
+
+        <a href="{% url 'feed' %}" class="text-sm text-gray-400 hover:text-orangeAccent transition">
+            ← Cancel
+        </a>
+
+        <button type="submit"
+                class="px-6 py-2 rounded-xl font-semibold
+                       bg-red-500 text-black hover:bg-red-600 transition shadow-lg">
+            Yes, Delete
+        </button>
     </form>
-    <a href="{% url "feed" %}">Back</a>
+
+</div>
+
+
+</div>
 {% endblock content %}

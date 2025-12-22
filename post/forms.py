@@ -1,7 +1,18 @@
 from django import forms
-from post.models import Post, Like, Comment
+from post.models import Post, Comment
+
+COMMON_INPUT_CLASSES = (
+    "w-full px-4 py-2 rounded-lg "
+    "bg-darkMatte border border-gray-700 "
+    "text-gray-200 placeholder-gray-500 "
+    "focus:outline-none focus:ring-2 focus:ring-orangeAccent"
+)
+
 
 class PostForm(forms.ModelForm):
+    image = forms.ImageField()
+    caption = forms.CharField(widget=forms.TextInput(attrs={'class':COMMON_INPUT_CLASSES}))
+
     class Meta:
         model = Post
         fields = ['image', 'caption']
@@ -16,6 +27,8 @@ class PostForm(forms.ModelForm):
         return cleaned_data
     
 class CommentForm(forms.ModelForm):
+    cmmt = forms.CharField(widget=forms.TextInput(attrs={'class':COMMON_INPUT_CLASSES}))
+
     class Meta:
         model = Comment
         fields = ['cmmt',]

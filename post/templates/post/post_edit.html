@@ -1,14 +1,81 @@
 {% extends "account/base.html" %}
 
-{% block title %}
-    Edit Post
-{% endblock title %}
+{% block title %}Edit Post · Ologon{% endblock title %}
 
 {% block content %}
-    <form action="" method="post" enctype='multipart/form-data'>
+
+<div class="max-w-3xl mx-auto px-4 py-8">
+
+<div class="bg-darkCard border border-gray-800 rounded-2xl shadow-xl p-8">
+
+    <!-- Header -->
+    <div class="mb-8">
+        <h2 class="text-2xl font-bold text-orangeAccent">Edit Post</h2>
+        <p class="text-sm text-gray-400">Update your post content</p>
+    </div>
+
+    <!-- Form -->
+    <form method="post" enctype="multipart/form-data" class="space-y-6" novalidate>
         {% csrf_token %}
-        {{form.as_p}}
-        <button type="submit">Edit post</button>
+
+        {% if form.non_field_errors %}
+            <div class="bg-red-500/10 border border-red-500/30 text-red-400 text-sm p-3 rounded-lg">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Caption -->
+        {% if form.caption %}
+        <div>
+            <label class="block text-sm text-gray-300 mb-1">Caption</label>
+            {{ form.caption }}
+            {% if form.caption.errors %}
+                {% for error in form.caption.errors %}
+                    <p class="text-red-400 text-xs mt-1">{{ error }}</p>
+                {% endfor %}
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- Image -->
+        {% if form.image %}
+        <div>
+            <label class="block text-sm text-gray-300 mb-1">Update Image</label>
+            {{ form.image }}
+            {% if form.image.errors %}
+                {% for error in form.image.errors %}
+                    <p class="text-red-400 text-xs mt-1">{{ error }}</p>
+                {% endfor %}
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- Current Image Preview -->
+        {% if post.image %}
+            <div class="mt-4">
+                <p class="text-xs text-gray-500 mb-2">Current Image</p>
+                <img src="{{ post.image.url }}" alt="current image"
+                     class="w-full rounded-xl border border-gray-800">
+            </div>
+        {% endif %}
+
+        <!-- Actions -->
+        <div class="flex items-center justify-between pt-6">
+            <a href="{% url 'feed' %}" class="text-sm text-gray-400 hover:text-orangeAccent transition">
+                ← Back to Feed
+            </a>
+
+            <button type="submit"
+                    class="px-6 py-2 rounded-xl font-semibold text-black
+                           bg-orangeAccent hover:bg-orangeHover transition shadow-lg">
+                Save Changes
+            </button>
+        </div>
     </form>
-    <a href="{% url 'feed' %}">Back</a>
+
+</div>
+
+</div>
 {% endblock content %}

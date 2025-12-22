@@ -1,25 +1,70 @@
 {% extends "account/base.html" %}
 
-{% block title %} Profile edit {% endblock title %}
+{% block title %}Profile Details · Ologon{% endblock title %}
 
 {% block content %}
-    {% if user.is_authenticated %}
-        {{user.username}}
-        <form action="" method="post" enctype="multipart/form-data" novalidate>
-            {% csrf_token %}
-            {% comment %} <input type="hidden" value='{{form.user}}'> {% endcomment %}
-            {% comment %} {{form.user}} {% endcomment %}
-            <p> Name : {{form.name}}</p>
-            <p> Bio : {{form.bio}}</p>
-            Image : {{form.profile_picture}} 
-            <button type="submit"> submit </button>
-        </form>
-        <hr>
 
-        {% for message in messages %}
-        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
-        {% endfor %}
-    {% else %}
-        <h2>Profile</h2>
-    {% endif %}
+<div class="max-w-3xl mx-auto px-4 py-12">
+
+<div class="bg-darkCard border border-gray-800 rounded-2xl shadow-xl p-8">
+
+    <!-- Header -->
+    <div class="mb-8">
+        <h2 class="text-2xl font-bold text-orangeAccent">Profile Details</h2>
+        <p class="text-sm text-gray-400">Complete or update your profile information</p>
+    </div>
+
+    <!-- Form -->
+    <form method="post" novalidate class="space-y-6">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="bg-red-500/10 border border-red-500/30 text-red-400 text-sm p-3 rounded-lg">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Fields -->
+        {{ form.as_p }}
+
+        <!-- Actions -->
+        <div class="flex items-center justify-between pt-4">
+            <a href="{% url 'profile' %}"
+               class="text-sm text-gray-400 hover:text-orangeAccent transition">
+                ← Back to Profile
+            </a>
+
+            <button type="submit"
+                    class="px-6 py-2 rounded-xl font-semibold text-black
+                           bg-orangeAccent hover:bg-orangeHover transition shadow-lg">
+                Update
+            </button>
+        </div>
+    </form>
+
+</div>
+
+</div>
+
+<style>
+    #profile_picture-clear_id {
+        display: none;
+    }
+
+    label[for="profile_picture-clear_id"]
+    {
+        display: none;
+    }
+
+    label[for="id_profile_picture"]
+    {
+        display: none;
+    }
+    
+    #profile_picture label {
+        display: none;
+    }
+</style>
 {% endblock content %}

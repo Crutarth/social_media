@@ -1,13 +1,40 @@
 {% extends "account/base.html" %}
 
-{% block title %}Home{% endblock title %}
+{% block title %}Home · Ologon{% endblock title %}
 
 {% block content %}
-    <h2>Home</h2>
-    <button type="submit">
-        <a href="{% url "registration" %}">Registration</a>
-    </button> <br> <br>
-    <button type="submit">
-        <a href="{% url "login" %}">Login</a>
-    </button>
+
+<div class="min-h-[80vh] flex items-center justify-center px-4">
+    <div class="max-w-3xl w-full text-center">
+
+    <!-- Hero Section -->
+    <h1 class="text-4xl md:text-5xl font-bold text-orangeAccent mb-4">
+        Welcome to Ologon
+    </h1>
+    <p class="text-gray-400 text-base md:text-lg mb-10">
+        Share moments, connect with people, and express yourself.
+    </p>
+
+    <!-- Actions -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="{% url 'registration' %}"
+           class="px-8 py-3 rounded-xl font-semibold text-black
+                  bg-orangeAccent hover:bg-orangeHover transition shadow-lg">
+            Create Account
+        </a>
+        <a href="{% url 'login' %}"
+           class="px-8 py-3 rounded-xl font-semibold
+                  bg-darkCard border border-gray-700 text-gray-200
+                  hover:bg-orangeAccent hover:text-black transition">
+            Login
+        </a>
+    </div>
+
+    <!-- Footer Text -->
+    <p class="text-gray-500 text-sm mt-12">
+        Built by Caylwon
+    </p>
+</div>
+
+</div>
 {% endblock content %}

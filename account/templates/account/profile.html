@@ -1,32 +1,192 @@
 {% extends "account/base.html" %}
 
-{% block title %} Feed {% endblock title %}
+{% block title %}
+Profile · Ologon
+{% endblock title %}
 
 {% block content %}
-
+<div class="max-w-4xl mx-auto px-4 py-8">
     {% if user.is_authenticated %}
-        <h2>{{user.username}}'s Profile</h2>
-        <form action="{% url "profile_edit" %}" method="post">
-            {% csrf_token %}
-            <ul>
-                <li><p>Name : {{user.profile.name}}</p></li>
-                <li><p>bio : {{user.profile.bio}}</p></li>
-                {% if not user.profile.profile_picture %}
-                    <li>Image : </li>
+    <!-- Profile Card -->
+    <div class="bg-darkCard border border-gray-800 rounded-2xl shadow-xl p-8">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-8">
+            <div>
+                <h2 class="text-2xl font-bold text-orangeAccent">
+                    {{ user.username }} 
+                </h2>
+                <p class="text-gray-400 text-sm">Your Ologon Profile</p>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex gap-3">
+                <a href="{% url 'post:post_create' %}"
+                    class="px-4 py-2 rounded-lg bg-orangeAccent text-black font-medium hover:bg-orangeHover transition">
+                    Create Post
+                </a>
+                <a href="{% url 'profile_edit' %}"
+                    class="px-4 py-2 rounded-lg bg-darkMatte border border-gray-700 text-gray-200 hover:bg-orangeAccent hover:text-black transition">
+                    Edit Profile
+                </a>
+            </div>
+        </div>
+
+        <!-- Profile Info -->
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Text Info -->
+            <div class="space-y-4 text-gray-300">
+                <div>
+                    <p class="text-xs text-gray-500">Name</p>
+                    <p class="font-medium">{{ user.profile.name|default:"—" }}</p>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500">Bio</p>
+                    <p class="text-sm">
+                        {{ user.profile.bio|default:"No bio added yet." }}
+                    </p>
+                </div>
+            </div>
+
+            <!-- Profile Image -->
+            <div class="flex items-center justify-center">
+                {% if user.profile.profile_picture %}
+                <img src="{{ user.profile.profile_picture.url }}" alt="Profile picture"
+                    class="w-48 h-48 rounded-2xl object-cover border border-gray-700" />
                 {% else %}
-                    <li>Image : <img src="{{user.profile.profile_picture.url}}" width='350' alt="not added"></li>
+                <div
+                    class="w-48 h-48 rounded-2xl flex items-center justify-center bg-darkMatte border border-gray-700 text-gray-500">
+                    No Image
+                </div>
                 {% endif %}
-            </ul>
-            <button type="submit"> edit </button>
-        </form>
-        <br><a href="{% url "post:post_create" %}">Create Post</a>
-        <hr>
-        <form action="{% url "logout" %}" method='post'>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="border-t border-gray-800 my-8"></div>
+
+        <!-- Logout -->
+        <form action="{% url 'logout' %}" method="post" class="text-right">
             {% csrf_token %}
-            <button type="submit"> logout </button>
+
+            <div class="flex items-center justify-between pt-4">
+                <a href="{% url 'feed' %}" class="text-sm text-gray-400 hover:text-orangeAccent transition">
+                    ← Back to Feed
+                </a>
+
+                <button type="submit"
+                    class="px-4 py-2 rounded-lg text-sm bg-red-500/10 text-red-400 border border-red-500/30 hover:bg-red-500 hover:text-black transition">
+                    Logout
+                </button>
+            </div>
         </form>
+    </div>
+
+    <!-- User Posts -->
+    <div class="mt-10">
+        <!-- Section Title -->
+        <div class="flex gap-6 border-b border-gray-800 mb-6">
+            <button type="button" id="yourPostsTab" class="tab-btn active-tab">
+                Your Posts
+            </button>
+
+            <button type="button" id="likedPostsTab" class="tab-btn">
+                Liked Posts
+            </button>
+        </div>
+
+        <div id="yourPostsSection" class="mt-6">
+            {% if posts %}
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                {% for post in posts %}
+                <div class="bg-darkMatte border border-gray-800 rounded-xl overflow-hidden group">
+                    {% if post.image %}
+                    <img src="{{ post.image.url }}" alt="post image"
+                        class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                    {% endif %} {% if post.caption %}
+                    <div class="p-3">
+                        <p class="text-sm text-gray-300 line-clamp-2">{{ post.caption }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-sm text-gray-400">You haven’t posted anything yet.</p>
+            {% endif %}
+        </div>
+
+        <!-- User Liked Posts -->
+        <div id="likedPostsSection" class="mt-6 hidden">
+            {% if liked_posts %}
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                {% for post in liked_posts %}
+                <div class="bg-darkMatte border border-gray-800 rounded-xl overflow-hidden group">
+                    {% if post.post.image %}
+                    <img src="{{ post.post.image.url }}" alt="post image"
+                        class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                    {% endif %} {% if post.post.caption %}
+                    <div class="p-3">
+                        <p class="text-sm text-gray-300 line-clamp-2">
+                            {{ post.post.caption }}
+                        </p>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-sm text-gray-400">You haven’t Liked anything yet.</p>
+            {% endif %}
+        </div>
+    </div>
     {% else %}
-        <h2>profile</h2>
+    <p class="text-center text-gray-400">Please login to view your profile.</p>
     {% endif %}
+</div>
+
+<script>
+    const yourTab = document.getElementById("yourPostsTab");
+    const likedTab = document.getElementById("likedPostsTab");
+
+    const yourSection = document.getElementById("yourPostsSection");
+    const likedSection = document.getElementById("likedPostsSection");
+
+    function activateTab(activeTab, inactiveTab, showSection, hideSection) {
+        activeTab.classList.add("active-tab");
+        inactiveTab.classList.remove("active-tab");
+
+        showSection.classList.remove("hidden");
+        hideSection.classList.add("hidden");
+    }
+
+    yourTab.addEventListener("click", () => {
+        activateTab(yourTab, likedTab, yourSection, likedSection);
+    });
+
+    likedTab.addEventListener("click", () => {
+        activateTab(likedTab, yourTab, likedSection, yourSection);
+    });
+</script>
+
+
+<style>
+    .tab-btn {
+        padding-bottom: 0.75rem;
+        font-weight: 500;
+        color: rgb(156 163 175); /* gray-400 */
+        border-bottom: 2px solid transparent;
+        transition: all 0.3s ease;
+    }
+
+    .tab-btn:hover {
+        color: #ff7b00;
+    }
+
+    .active-tab {
+        color: #ff7b00;
+        font-weight: 600;
+        border-bottom-color: #ff7b00;
+    }
+</style>
 
 {% endblock content %}

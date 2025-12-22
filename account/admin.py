@@ -20,7 +20,6 @@ class UserModelAdmin(UserAdmin):
         ('Permissions', {'fields': ['is_active','is_staff','is_superuser',]})
     ]
 
-    # for css
     add_fieldsets = [
         (None, {'classes':['wide'],
                 'fields': ['email', 'username', 'password1', 'password2'],})
