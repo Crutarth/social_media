@@ -58,14 +58,3 @@ class ProfileUpdateForm(forms.ModelForm):
     class Meta:
         model = Profile
         fields = ['name', 'bio', 'profile_picture']
-
-        widgets = {
-            "profile_picture": forms.ClearableFileInput(
-                attrs={"class": "w-full text-gray-300"},
-                
-            ),
-        }
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.fields["profile_picture"].widget.profile_picture_label = ""
