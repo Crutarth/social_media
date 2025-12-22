@@ -42,15 +42,6 @@ class RegistrationForm(forms.Form):
             raise forms.ValidationError("A user with this username already exists.") 
         return username
 
-# class ProfileForm(forms.ModelForm):
-#     name = forms.CharField(widget=forms.TextInput(attrs={'class':COMMON_INPUT_CLASSES}))
-#     bio = forms.CharField(widget=forms.TextInput(attrs={'class':COMMON_INPUT_CLASSES}), required=False)
-#     profile_picture = forms.ImageField(label='Choose Image', help_text="Profile Picture", required=False)
-
-#     class Meta:
-#         model = Profile
-#         fields = ['name', 'bio', 'profile_picture']
-
 class ProfileUpdateForm(forms.ModelForm):
     name = forms.CharField(widget=forms.TextInput(attrs={'class':COMMON_INPUT_CLASSES}))
     bio = forms.CharField(widget=forms.TextInput(attrs={'class':COMMON_INPUT_CLASSES}), required=False)
