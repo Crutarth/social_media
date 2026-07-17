@@ -5,10 +5,5 @@
 {% endblock title %}
 
 {% block content %}
-    <form action="" method="post">
-        {% csrf_token %}
-        {{form.as_p}}
-        <button type="submit">Yes</button>
-    </form>
-    <a href="{% url "feed" %}">Back</a>
+    <section class="form-layout"><div class="form-card confirmation"><div class="eyebrow">This cannot be undone</div><h1>Delete comment?</h1><p>This comment will be permanently removed.</p><form action="" method="post">{% csrf_token %}<button class="danger-button" type="submit">Delete comment</button></form><p class="form-footer"><a href="{% url 'feed' %}">Keep it and go back</a></p></div></section>
 {% endblock content %}

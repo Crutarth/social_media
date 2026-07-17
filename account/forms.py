@@ -26,20 +26,9 @@ class RegistrationForm(forms.Form):
         if User.objects.filter(email=email).exists():
             raise forms.ValidationError("A User with this email already exists.")        
         return email
-    
-
-# class LoginForm(forms.Form):
-#     email = forms.CharField()
-#     username = forms.CharField(widget=forms.TextInput())
-#     password = forms.CharField(widget=forms.PasswordInput())
-
-#     class Meta:
-#         model = User
-#         fields = ['email', 'password',]
 
 
 class ProfileForm(forms.ModelForm):
-    # user = forms.CharField()
     name = forms.CharField()
     bio = forms.CharField()
     profile_picture = forms.ImageField(label='Choose Image', help_text="Profile Picture",)
@@ -50,9 +39,6 @@ class ProfileForm(forms.ModelForm):
 
     def clean(self):
         cleaned_data = super().clean()
-        # name = cleaned_data.get('name')
-        # bio = cleaned_data.get('bio')
-        # profile_picture = cleaned_data.get('profile_picture')
         return cleaned_data
     
 

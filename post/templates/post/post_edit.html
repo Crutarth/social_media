@@ -5,10 +5,5 @@
 {% endblock title %}
 
 {% block content %}
-    <form action="" method="post" enctype='multipart/form-data'>
-        {% csrf_token %}
-        {{form.as_p}}
-        <button type="submit">Edit post</button>
-    </form>
-    <a href="{% url 'feed' %}">Back</a>
+    <section class="form-layout"><div class="form-card"><div class="eyebrow">Refine your post</div><h1>Edit post</h1><form action="" method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.non_field_errors }}<p><label for="{{ form.image.id_for_label }}">Photo</label>{{ form.image }}{{ form.image.errors }}</p><p><label for="{{ form.caption.id_for_label }}">Caption</label>{{ form.caption }}{{ form.caption.errors }}</p><button type="submit">Save changes</button></form><p class="form-footer"><a href="{% url 'feed' %}">Cancel and return to feed</a></p></div></section>
 {% endblock content %}

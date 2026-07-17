@@ -5,7 +5,6 @@ from django.urls import reverse_lazy
 from account.forms import RegistrationForm, ProfileForm, ProfileUpdateForm
 from django.http import HttpResponseRedirect
 from django.contrib.auth import authenticate, login
-from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LogoutView
 from django.contrib.auth.decorators import login_required
 from django.utils.decorators import method_decorator
@@ -14,14 +13,15 @@ from django.contrib import messages
 from account.models import User, Profile
 from post.models import Post
 
+
+def custom_404(request, exception):
+    return render(request, 'account/404.html', status=404)
+
 # Create your views here.
 class Home(View):
     template_name = 'account/home.html'
     def get(self, request):
         return render(request, self.template_name)
-    
-# def home(request):
-#     return render(request, 'account/home.html')
 
 class LoginView(View):
     template_name = 'account/login.html'
@@ -34,11 +34,7 @@ class LoginView(View):
 
     def post(self, request, *args, **kwargs):
         email = request.POST.get('email')
-        # username = request.POST.get('username')
         password = request.POST.get('password')
-
-        # if request.user.is_authenticated: 
-        #     return redirect('home')
 
         if not email or not password:
             messages.error(request, "Both fields are required.")
@@ -51,16 +47,13 @@ class LoginView(View):
             return redirect('login')
 
         user = authenticate(request, email=email, password=password)
-        print("check karyu")
         
         if user is not None:
             login(request, user)
-            print("login thai gyu")
             return redirect('feed')
         else:
             print("Invalid email or password.")
             messages.error(request, "Invalid email or password.")
-            # return redirect('login')
             return render(request, self.template_name,)
         
 
@@ -68,7 +61,6 @@ class RegistrationView(View):
     form_class = RegistrationForm
     initial = {"key": "value"}
     template_name = 'account/registration.html'
-    # success_url = reverse_lazy('registration')
 
     def get(self, request, *args, **kwargs):
         form = self.form_class(initial=self.initial)
@@ -95,11 +87,9 @@ class ProfileAdd(View):
     template_name = 'account/profile_edit.html'
     initial = {"key": "value"}
     form_class = ProfileForm
-    # success_url = 'account/profile.html'
 
     def get(self, request, *args, **kwargs):
         form = self.form_class(initial=self.initial)
-        # user = get_object_or_404(User, username=username)
         return render(request, self.template_name, {"form": form})
     
     def user_profile(self, request, email):
@@ -115,7 +105,6 @@ class ProfileAdd(View):
             current_user= request.user
             print(current_user.id)
         if form.is_valid():
-            # user = form.cleaned_data['user']
             user = request.user
             name = form.cleaned_data['name']
             bio = form.cleaned_data['bio']
@@ -124,10 +113,7 @@ class ProfileAdd(View):
             detail.save()
             print('data saved')
             messages.success(request, "Added Successfully")
-            # if not detail.save():
-            #     return redirect('profile')
             return redirect ('profile')
-            # return redirect('profile_edit')
         print(form.errors)
         return render(request, self.template_name, {"form": form})
 
@@ -137,43 +123,13 @@ class FeedListView(ListView):
     template_name = "account/feed.html"
     context_object_name = 'posts'
 
-# class FeedView(View):
-#     template_name = 'account/feed.html'
-#     def get(self, request,):
-#         print(request.user.id)
-#         if request.user.id == None: 
-#             return redirect('login')
-#         # user = User.objects.get(id=)
-#         # print(user)
-#         return render(request, self.template_name)
-
-
 class ProfileView(View):
     template_name = 'account/profile.html'
     @method_decorator(cache_control(no_cache=True, must_revalidate=True, no_store=True))
-    # @cache_control(no_cache=True, must_revalidate=True, no_store=True)
     def get(self, request):
-        # print(request.user.id)
         if request.user.id == None: 
             return redirect('login')
         return render(request, self.template_name)
-
-
-# class ProfileView(View):
-#     template_name = 'account/profile.html'
-#     initial = {"key": "value"}
-#     form_class = ProfileForm
-
-#     def get(self, request, *args, **kwargs):
-#         user = self.form_class(initial=self.initial)
-#         return render(request, self.template_name, {'user':user})
-
-
-    # def user_profile(self, request, email):
-    #     user = get_object_or_404(User, email=email)
-    #     if user:
-    #         return redirect('profile')
-    #     return render(request, self.template_name, {'user':user})
 
 
 

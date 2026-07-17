@@ -5,9 +5,5 @@
 {% endblock title %}
 
 {% block content %}
-    <form action="" method="post">
-        {% csrf_token %}
-        <h2>Delete Post</h2>
-        <button type="submit">Delete</button>
-    </form>
+    <section class="form-layout"><div class="form-card confirmation"><div class="eyebrow">This cannot be undone</div><h1>Delete this post?</h1><p>The post and its comments will be permanently removed from Ember.</p><form action="" method="post">{% csrf_token %}<button class="danger-button" type="submit">Delete post</button></form><p class="form-footer"><a href="{% url 'feed' %}">Keep it and go back</a></p></div></section>
 {% endblock content %}

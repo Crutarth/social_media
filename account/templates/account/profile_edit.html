@@ -3,23 +3,5 @@
 {% block title %} Profile edit {% endblock title %}
 
 {% block content %}
-    {% if user.is_authenticated %}
-        {{user.username}}
-        <form action="" method="post" enctype="multipart/form-data" novalidate>
-            {% csrf_token %}
-            {% comment %} <input type="hidden" value='{{form.user}}'> {% endcomment %}
-            {% comment %} {{form.user}} {% endcomment %}
-            <p> Name : {{form.name}}</p>
-            <p> Bio : {{form.bio}}</p>
-            Image : {{form.profile_picture}} 
-            <button type="submit"> submit </button>
-        </form>
-        <hr>
-
-        {% for message in messages %}
-        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
-        {% endfor %}
-    {% else %}
-        <h2>Profile</h2>
-    {% endif %}
+    <section class="form-layout"><div class="form-card"><div class="eyebrow">Your identity</div><h1>Set up your profile</h1><p class="form-help">Add the details people will see when they visit your page.</p><form action="" method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}{{ form.non_field_errors }}<p><label for="{{ form.name.id_for_label }}">Display name</label>{{ form.name }}{{ form.name.errors }}</p><p><label for="{{ form.bio.id_for_label }}">Bio</label>{{ form.bio }}{{ form.bio.errors }}</p><p><label for="{{ form.profile_picture.id_for_label }}">Profile image</label>{{ form.profile_picture }}{{ form.profile_picture.errors }}</p><button type="submit">Save profile</button></form></div></section>
 {% endblock content %}

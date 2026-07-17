@@ -38,7 +38,6 @@ class User(AbstractBaseUser, PermissionsMixin):
     email = models.EmailField(max_length=255, unique=True)
     username = models.CharField(max_length=255, unique=True, blank=True)
     dob = models.DateField(blank=True, null=True)
-    # password = models.CharField()
     is_superuser = models.BooleanField(default=True)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=True)
@@ -64,16 +63,10 @@ class User(AbstractBaseUser, PermissionsMixin):
 
 
 class Profile(models.Model):
-    # username = models.OneToOneField(User, on_delete=models.CASCADE)
-    # dob = models.OneToOneField(User, on_delete=models.CASCADE)
-    # email = models.OneToOneField(User, on_delete=models.CASCADE)
     user = models.OneToOneField(User, primary_key=True, related_name='profile', on_delete=models.CASCADE, blank=True)    
     name = models.CharField(max_length=150, blank=True, null=True)
     bio = models.CharField(max_length=255, blank=True, null=True)
     profile_picture = models.ImageField(upload_to="profile_pics/", null=True, blank=True)
-
-    # def profile_picture(instance, filename):
-    #     return f"profile_pictures/{instance.user.username}/{filename}"
     
     def __str__(self):
         return self.user.username

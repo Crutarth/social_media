@@ -5,9 +5,5 @@
 {% endblock title %}
 
 {% block content %}
-    <form action="" method="post">
-        {% csrf_token %}
-        {{form.as_p}}
-        <button type="submit">Update</button>
-    </form>
+    <section class="form-layout"><div class="form-card"><div class="eyebrow">A quick revision</div><h1>Edit comment</h1><form action="" method="post">{% csrf_token %}{{ form.non_field_errors }}<p><label for="{{ form.cmmt.id_for_label }}">Your comment</label>{{ form.cmmt }}{{ form.cmmt.errors }}</p><button type="submit">Save comment</button></form><p class="form-footer"><a href="{% url 'feed' %}">Cancel</a></p></div></section>
 {% endblock content %}

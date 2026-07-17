@@ -3,14 +3,5 @@
 {% block title %}Login{% endblock title %}
 
 {% block content %}
-    <form action="" method="post">
-        {% csrf_token %}
-        <p> email : <input type="email" name="email" id=""></p>
-        <p> password : <input type="password" name="password" id=""></p>
-        <button type="submit">Login</button>
-    </form>
-    <hr>
-    {% for message in messages %}
-        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
-    {% endfor %}
+    <section class="auth-layout"><div class="auth-card"><div class="eyebrow">Welcome back</div><h1>Log in</h1><p class="card-intro">Pick up where your conversations left off.</p><form action="" method="post">{% csrf_token %}<p><label for="email">Email address</label><input type="email" name="email" id="email" required autocomplete="email"></p><p><label for="password">Password</label><input type="password" name="password" id="password" required autocomplete="current-password"></p><button type="submit">Log in to Ember</button></form><p class="form-footer">New here? <a href="{% url 'registration' %}">Create an account</a></p></div></section>
 {% endblock content %}

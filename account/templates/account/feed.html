@@ -4,64 +4,7 @@
 
 {% block content %}
 
-    {% if user.is_authenticated %}
-        <h2>{{user.username}}, Your Feed</h2>
-        <form action="{% url "profile" %}">
-            {% csrf_token %}
-            <button type="submit"> Profile </button>
-        </form>
-    {% endif %}
-
-
-    {% for post in posts %}
-        {{post.created_at}}
-       <p> {{post.user.username}} ::
-        {% if post.image.url %}
-            Image : {{post.image.url}} ---
-        {% endif %}
-        {% if post.caption %}
-            Caption : {{post.caption}}
-        {% endif %} </p>
-        
-        <form action="{% url "post:post_like" post.pk %}" method='post'>
-            {% csrf_token %}
-            <button type="submit">Like</button> : {{post.likes.count}}
-        </form>
-        <br>
-
-        {% if post.comments.exists %}
-            {% for comment in post.comments.all %}
-                {{comment.user.username}} : {{comment.cmmt}} <br>
-                <a href="{% url "post:comment_update" comment.id %}">Update Comment</a> |
-                <a href="{% url "post:comment_delete" comment.id %}">Delete Commnet</a>
-            {% endfor %}
-        {% endif %}
-
-        {% comment %} <form action="{% url "post:comment_update" post.comment.pk %}" method="post">
-            {% csrf_token %}
-            {{form.as_p}}
-            <button type="submit">Update</button>
-        </form> {% endcomment %}
-
-        {% comment %} {% if commemt.user != request.user %}
-            <a href="{% url 'post:comment_update' comment.id %}">Edit cmt</a> 
-            <a href="{% url 'post:comment_delete' comment.id %}">Delete</a>
-        {% endif %} {% endcomment %}
-
-
-        <form action="{% url "post:comment_create" post.pk %}" method="post">
-            {% csrf_token %}
-            {{form.as_p}}
-            <button type="submit">comment</button>
-        </form>
-        <br><br>
-        {% if post.user == request.user %}
-            <a href="{% url 'post:post_update' post.id %}">Edit</a> |
-            <a href="{% url 'post:post_delete' post.id %}">Delete</a>
-        {% endif %}
-
-        <hr>
-
-    {% endfor %}
+    <div class="feed-header"><div><div class="eyebrow">Your community</div><h1 class="page-title">Hello, {{ user.username }}.</h1></div><a class="button" href="{% url 'post:post_create' %}">Create a post</a></div>
+    <section class="feed-grid">{% for post in posts %}<article class="post-card"><div class="post-content"><div class="post-meta"><div class="avatar">{{ post.user.username|first|upper }}</div><div><div class="post-author">{{ post.user.username }}</div><div class="post-date">{{ post.created_at|date:"M j, Y · g:i A" }}</div></div></div>{% if post.image %}<img class="post-image" src="{{ post.image.url }}" alt="Post by {{ post.user.username }}">{% endif %}{% if post.caption %}<p class="post-caption">{{ post.caption }}</p>{% endif %}<div class="post-actions"><form action="{% url 'post:post_like' post.pk %}" method="post">{% csrf_token %}<button class="icon-button" type="submit">♥ {{ post.likes.count }}</button></form><a class="text-link" href="{% url 'post:comment_create' post.pk %}">Comment</a>{% if post.user == request.user %}<div class="owner-actions"><a class="text-link" href="{% url 'post:post_update' post.id %}">Edit</a><a class="text-link" href="{% url 'post:post_delete' post.id %}">Delete</a></div>{% endif %}</div></div>{% if post.comments.exists %}<div class="comments">{% for comment in post.comments.all %}<div class="comment"><strong>{{ comment.user.username }}</strong>{{ comment.cmmt }}{% if comment.user == request.user %}<div class="comment-links"><a class="text-link" href="{% url 'post:comment_update' comment.id %}">Edit</a><a class="text-link" href="{% url 'post:comment_delete' comment.id %}">Delete</a></div>{% endif %}</div>{% endfor %}</div>{% endif %}</article>{% empty %}<div class="empty-state"><div class="eyebrow">Nothing here yet</div><h2>Start the spark.</h2><p>Be the first to share something with your community.</p><a class="button" href="{% url 'post:post_create' %}">Create a post</a></div>{% endfor %}</section>
 
 {% endblock content %}

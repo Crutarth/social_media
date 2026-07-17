@@ -3,11 +3,5 @@
 {% block title %}Home{% endblock title %}
 
 {% block content %}
-    <h2>Home</h2>
-    <button type="submit">
-        <a href="{% url "registration" %}">Registration</a>
-    </button> <br> <br>
-    <button type="submit">
-        <a href="{% url "login" %}">Login</a>
-    </button>
+    <section class="hero"><div class="hero-content"><div class="eyebrow">A place for your people</div><h1>Share the moments that <span>spark</span> something.</h1><p>Ember is your focused social space for photos, thoughts, and the people who make them matter.</p><div class="button-row"><a class="button" href="{% url 'registration' %}">Create your account</a><a class="button button-secondary" href="{% url 'login' %}">Log in</a></div></div></section>
 {% endblock content %}

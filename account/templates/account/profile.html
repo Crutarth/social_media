@@ -4,29 +4,6 @@
 
 {% block content %}
 
-    {% if user.is_authenticated %}
-        <h2>{{user.username}}'s Profile</h2>
-        <form action="{% url "profile_edit" %}" method="post">
-            {% csrf_token %}
-            <ul>
-                <li><p>Name : {{user.profile.name}}</p></li>
-                <li><p>bio : {{user.profile.bio}}</p></li>
-                {% if not user.profile.profile_picture %}
-                    <li>Image : </li>
-                {% else %}
-                    <li>Image : <img src="{{user.profile.profile_picture.url}}" width='350' alt="not added"></li>
-                {% endif %}
-            </ul>
-            <button type="submit"> edit </button>
-        </form>
-        <br><a href="{% url "post:post_create" %}">Create Post</a>
-        <hr>
-        <form action="{% url "logout" %}" method='post'>
-            {% csrf_token %}
-            <button type="submit"> logout </button>
-        </form>
-    {% else %}
-        <h2>profile</h2>
-    {% endif %}
+    <section class="profile-card"><div class="profile-top">{% if user.profile.profile_picture %}<img class="profile-image" src="{{ user.profile.profile_picture.url }}" alt="{{ user.username }}'s profile image">{% else %}<div class="profile-placeholder">{{ user.username|first|upper }}</div>{% endif %}<div><div class="eyebrow">Your profile</div><h1 class="profile-name">{{ user.profile.name|default:user.username }}</h1><p class="profile-bio">{{ user.profile.bio|default:"Add a short bio and tell your story." }}</p></div></div><div class="profile-actions"><a class="button" href="{% url 'profile_edit' %}">Edit profile</a><a class="button button-secondary" href="{% url 'post:post_create' %}">Create post</a><form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="danger-button" type="submit">Log out</button></form></div></section>
 
 {% endblock content %}

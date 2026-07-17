@@ -3,16 +3,6 @@
 {% block title %}Registration{% endblock title %}
 
 {% block content %}
-    <div>
-        <form action="" method="post">
-            {% csrf_token %}
-            <p>email : {{form.email}}</p>
-            <p>username : {{form.username}}</p>
-            <p>dob : {{form.dob}}</p>
-            <p>password : {{form.password}}</p>
-            <p>confirm password : {{form.confirm_password}}</p>
-            <button type="submit">Sign up</button>
-        </form>
-    </div>
+    <section class="auth-layout"><div class="auth-card"><div class="eyebrow">Join the circle</div><h1>Make it yours.</h1><p class="card-intro">Create your Ember profile in a few moments.</p><form action="" method="post" novalidate>{% csrf_token %}{{ form.non_field_errors }}<p><label for="{{ form.email.id_for_label }}">Email address</label>{{ form.email }}{{ form.email.errors }}</p><p><label for="{{ form.username.id_for_label }}">Username</label>{{ form.username }}{{ form.username.errors }}</p><p><label for="{{ form.dob.id_for_label }}">Date of birth</label>{{ form.dob }}{{ form.dob.errors }}</p><p><label for="{{ form.password.id_for_label }}">Password</label>{{ form.password }}{{ form.password.errors }}</p><p><label for="{{ form.confirm_password.id_for_label }}">Confirm password</label>{{ form.confirm_password }}{{ form.confirm_password.errors }}</p><button type="submit">Create account</button></form><p class="form-footer">Already a member? <a href="{% url 'login' %}">Log in</a></p></div></section>
 {% endblock content %}
 

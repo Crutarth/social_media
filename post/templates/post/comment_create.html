@@ -5,10 +5,6 @@
 {% endblock title %}
 
 {% block content %}
-    <form action="" method="post">
-        {% csrf_token %}
-        {{form.as_p}}
-        <button type="submit">Comment</button>
-    </form>
+    <section class="form-layout"><div class="form-card"><div class="eyebrow">Join the conversation</div><h1>Add a comment</h1><form action="" method="post">{% csrf_token %}{{ form.non_field_errors }}<p><label for="{{ form.cmmt.id_for_label }}">Your comment</label>{{ form.cmmt }}{{ form.cmmt.errors }}</p><button type="submit">Post comment</button></form><p class="form-footer"><a href="{% url 'feed' %}">Back to feed</a></p></div></section>
 {% endblock content %}
 
